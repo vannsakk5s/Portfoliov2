@@ -9,8 +9,8 @@
     }
   </div>
   <div class="flex gap-4 text-sm font-medium">
-    <a [href]="demoLink() || '#'" (click)="onDemoClick($event)" class="text-zinc-900 dark:text-zinc-100 hover:underline transition-all duration-300 hover:-translate-y-0.5">Live Demo</a>
-    <a [href]="githubLink()" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-300 hover:-translate-y-0.5">GitHub</a>
+    <a [href]="demoLink() || '#'" (click)="onDemoClick($event)" [target]="demoLink() && demoLink() !== '#' ? '_blank' : '_self'" rel="noopener noreferrer" class="text-zinc-900 dark:text-zinc-100 hover:underline transition-all duration-300 hover:-translate-y-0.5">Live Demo</a>
+    <a [href]="githubLink()" [target]="githubLink() && githubLink() !== '#' ? '_blank' : '_self'" rel="noopener noreferrer" class="text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-all duration-300 hover:-translate-y-0.5">GitHub</a>
   </div>
 </article>
 
