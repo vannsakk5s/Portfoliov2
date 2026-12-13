@@ -54,6 +54,18 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Contact Form Setup (FormSubmit)
+
+The contact form submits directly from the frontend to [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/vannsak703@gmail.com`) without requiring a custom backend.
+
+Before messages are delivered to `vannsak703@gmail.com`, complete the one-time FormSubmit activation:
+
+1. **Deploy the website** to your hosting provider (FormSubmit requires submissions from a live domain rather than `localhost`).
+2. **Submit the contact form once** on the deployed site.
+3. **Check the recipient's Inbox (and Spam/Junk folder)** for the activation email from FormSubmit.
+4. **Click "Activate Form"** in that email to confirm ownership of `vannsak703@gmail.com`.
+5. **Submit the contact form again** to verify that messages are delivered successfully.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -6,7 +6,18 @@
     </p>
   </div>
 
-  <form (submit)="onSubmit($event)" class="flex flex-col gap-5 text-left relative">
+  <form (submit)="onSubmit($event)" class="flex flex-col gap-5 text-left relative" novalidate>
+    <!-- Honeypot field for bot protection -->
+    <input
+      type="text"
+      name="_honey"
+      [(ngModel)]="honeypot"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+      class="hidden"
+    />
+
     <div>
       <label for="name" class="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Name</label>
       <input type="text" id="name" name="name" [(ngModel)]="name" required
@@ -36,13 +47,24 @@
     </div>
 
     <!-- Success Message -->
-    <div *ngIf="submitSuccess()" class="p-4 mt-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm text-center border border-green-200 dark:border-green-800/50">
+    <div *ngIf="submitSuccess()" role="status" class="p-4 mt-2 rounded-lg bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 text-sm text-center border border-green-200 dark:border-green-800/50">
       Message sent successfully! I'll get back to you soon.
     </div>
-    
-    <!-- Error Message -->
-    <div *ngIf="submitError()" class="p-4 mt-2 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 text-sm text-center border border-red-200 dark:border-red-800/50">
-      Oops! Something went wrong. Please try again.
+
+    <!-- Error / Activation Required Message -->
+    <div *ngIf="submitError()" role="alert"
+      class="p-4 mt-2 rounded-lg text-sm text-center border"
+      [ngClass]="activationRequired()
+        ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800/50'
+        : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-300 border-red-200 dark:border-red-800/50'">
+      <p>{{ errorMessage() }}</p>
+      <p class="mt-2">
+        You can also reach me directly at
+        <a [href]="'mailto:' + recipientEmail"
+          class="underline font-medium hover:opacity-80 transition-opacity">
+          {{ recipientEmail }}
+        </a>.
+      </p>
     </div>
   </form>
 </section>
