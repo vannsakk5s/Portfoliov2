@@ -1,0 +1,20 @@
+.mobile-tech-bar {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.mobile-tech-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: mobile-tech-marquee 18s linear infinite;
+}
+
+@keyframes mobile-tech-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 
 export interface ExperienceItem {
   role: string;
@@ -16,6 +16,19 @@ export interface ExperienceItem {
   styleUrl: './experience.css',
 })
 export class Experience {
+  showAllMobile = signal(false);
+
+  showMore() {
+    this.showAllMobile.set(true);
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll() {
+    if (typeof window !== 'undefined' && this.showAllMobile() && window.scrollY <= 120) {
+      this.showAllMobile.set(false);
+    }
+  }
+
   experiences: ExperienceItem[] = [
     {
       role: 'Flutter Developer',
@@ -75,6 +88,7 @@ export class Experience {
         'Backend Development',
         'System Analysis',
         'Database Design',
+        'UX/UI Designer',
       ],
     },
   ];

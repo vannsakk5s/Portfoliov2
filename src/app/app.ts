@@ -5,7 +5,7 @@ import { ActivityMarquee } from './components/activity-marquee/activity-marquee'
 import { About } from './components/about/about';
 import { Experience } from './components/experience/experience';
 import { Projects } from './components/projects/projects';
-import { Contact } from './components/contact/contact';
+// import { Contact } from './components/contact/contact';
 import { Footer } from './components/footer/footer';
 
 @Component({
@@ -17,7 +17,7 @@ import { Footer } from './components/footer/footer';
     About,
     Experience,
     Projects,
-    Contact,
+    // Contact,
     Footer
   ],
   templateUrl: './app.html',
