@@ -10,7 +10,7 @@
       Building scalable architectures and seamless integrations. I craft robust backends and dynamic frontends.
     </p>
     <div class="flex flex-row gap-4 w-full sm:w-auto">
-      <a href="#projects" class="flex-1 sm:flex-none inline-flex justify-center items-center px-4 sm:px-6 py-3 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-sm sm:text-base">
+      <a href="#projects" class="flex-1 sm:flex-none inline-flex justify-center items-center px-4 sm:px-6 py-3 rounded-md border border-transparent bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-sm sm:text-base">
         View My Work
       </a>
       <a href="#contact" class="flex-1 sm:flex-none inline-flex justify-center items-center px-4 sm:px-6 py-3 rounded-md border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-900 font-medium transition-all duration-300 hover:-translate-y-1 hover:shadow-lg text-sm sm:text-base">
@@ -20,11 +20,29 @@
   </div>
   
   <div class="flex-1 hidden md:flex justify-center md:justify-end w-full relative group">
-    <!-- Image Container with Animation -->
-    <div class="relative w-56 h-56 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-zinc-100 dark:border-zinc-800 shadow-2xl transition-transform duration-500 group-hover:scale-105 z-10">
-      <img src="https://github.com/vannsakk5s.png" alt="Vann Sak" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+    <div class="relative flex items-center justify-center w-72 h-72 md:w-[390px] md:h-[390px]">
+      <!-- Rotating Circular Text Frame -->
+      <svg
+        viewBox="0 0 400 400"
+        class="spin-ring absolute inset-0 w-full h-full pointer-events-none select-none z-20"
+        aria-hidden="true">
+        <defs>
+          <path
+            id="heroTextCircle"
+            d="M 200, 200 m -176, 0 a 176,176 0 1,1 352,0 a 176,176 0 1,1 -352,0" />
+        </defs>
+        <text class="font-mono text-[12.5px] fill-zinc-500 dark:fill-zinc-400">
+          <textPath href="#heroTextCircle" startOffset="0%" textLength="1090" lengthAdjust="spacing"><tspan class="fill-violet-600 dark:fill-violet-400 font-medium">Flutter</tspan><tspan> · Dart · GetX · </tspan><tspan class="fill-violet-600 dark:fill-violet-400 font-medium">Angular</tspan><tspan> · Node.js · ASP.NET · Python Flask · </tspan><tspan class="fill-violet-600 dark:fill-violet-400 font-medium">AWS EC2</tspan><tspan> · Nginx · SSL · </tspan><tspan class="fill-violet-600 dark:fill-violet-400 font-medium">Roblox Luau</tspan><tspan> · REST API ·</tspan></textPath>
+        </text>
+      </svg>
+
+      <!-- Image Container with Animation -->
+      <div class="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-4 border-zinc-100 dark:border-zinc-800 shadow-2xl transition-transform duration-500 group-hover:scale-105 z-10">
+        <img src="/profile.jpg" alt="Vann Sak" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+      </div>
+
+      <!-- Decorative background glow -->
+      <div class="absolute w-56 h-56 md:w-72 md:h-72 bg-zinc-300 dark:bg-zinc-700 rounded-full blur-3xl opacity-30 transition-all duration-500 group-hover:opacity-50 group-hover:scale-110 z-0"></div>
     </div>
-    <!-- Decorative background glow -->
-    <div class="absolute w-56 h-56 md:w-80 md:h-80 bg-zinc-300 dark:bg-zinc-700 rounded-full blur-3xl opacity-30 transition-all duration-500 group-hover:opacity-50 group-hover:scale-110 z-0"></div>
   </div>
 </section>

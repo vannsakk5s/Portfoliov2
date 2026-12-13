@@ -1,0 +1,51 @@
+<section aria-label="Development Activity" class="marquee-section relative -mx-6 md:-mx-12 overflow-hidden py-2 select-none">
+  <!-- Perspective Tilted Container -->
+  <div class="marquee-stage flex flex-col gap-3 py-2">
+    @for (row of rows; track $index; let rowIdx = $index) {
+      <div
+        class="marquee-track"
+        [class.marquee-left]="rowIdx % 2 === 0"
+        [class.marquee-right]="rowIdx % 2 === 1"
+        [style.animation-duration]="(18 + rowIdx * 3) + 's'">
+        <!-- Group 1 -->
+        <div class="marquee-group">
+          @for (item of row; track item.title) {
+            <div class="marquee-pill flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/95 dark:bg-zinc-900/90 shadow-sm whitespace-nowrap transition-colors duration-300 hover:border-zinc-300 dark:hover:border-zinc-700">
+              <span
+                class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase font-mono"
+                [class]="getBadgeClass(item.status)">
+                {{ item.status }}
+              </span>
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                {{ item.title }}
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+                {{ item.meta }}
+              </span>
+              <span class="text-zinc-300 dark:text-zinc-600 text-xs leading-none pl-0.5" aria-hidden="true">&#8942;</span>
+            </div>
+          }
+        </div>
+        <!-- Group 2 (exact duplicate for seamless infinite loop) -->
+        <div class="marquee-group" aria-hidden="true">
+          @for (item of row; track item.title + '-dup') {
+            <div class="marquee-pill flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-zinc-200/90 dark:border-zinc-800/90 bg-white/95 dark:bg-zinc-900/90 shadow-sm whitespace-nowrap transition-colors duration-300 hover:border-zinc-300 dark:hover:border-zinc-700">
+              <span
+                class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase font-mono"
+                [class]="getBadgeClass(item.status)">
+                {{ item.status }}
+              </span>
+              <span class="text-xs font-medium text-zinc-800 dark:text-zinc-200">
+                {{ item.title }}
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
+                {{ item.meta }}
+              </span>
+              <span class="text-zinc-300 dark:text-zinc-600 text-xs leading-none pl-0.5">&#8942;</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
