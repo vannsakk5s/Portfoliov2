@@ -73,6 +73,72 @@
             </svg>
           </a>
         </div>
+
+        <!-- Support Me: ABA Open | AC Open -->
+        <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
+          <span>Support me:</span>
+
+          <!-- ABA Badge + Donate Popover -->
+          <div class="relative inline-flex items-center" (click)="$event.stopPropagation()">
+            <button
+              type="button"
+              (click)="toggleDonate($event)"
+              [attr.aria-expanded]="isDonateOpen()"
+              class="group inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors cursor-pointer">
+              <img
+                src="/aba-logo.png"
+                alt="ABA"
+                class="w-6 h-6 aspect-square rounded-md object-cover shadow-sm shrink-0"
+              />
+              <span class="font-medium text-zinc-700 dark:text-zinc-200 group-hover:underline">Open</span>
+            </button>
+
+            @if (isDonateOpen()) {
+              <div
+                class="absolute bottom-full left-0 mb-2.5 w-48 p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-xl z-30">
+                <p class="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Donate (PayWay)
+                </p>
+                <div class="mt-1 flex flex-col gap-1">
+                  <a
+                    href="https://link.payway.com.kh/1W602634A"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    (click)="closeDonate()"
+                    class="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                    <span>KHR (&#6107;)</span>
+                    <span class="text-[11px] text-zinc-400 dark:text-zinc-500">PayWay &nearr;</span>
+                  </a>
+                  <a
+                    href="https://link.payway.com.kh/FZ602651h"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    (click)="closeDonate()"
+                    class="flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+                    <span>USD ($)</span>
+                    <span class="text-[11px] text-zinc-400 dark:text-zinc-500">PayWay &nearr;</span>
+                  </a>
+                </div>
+              </div>
+            }
+          </div>
+
+          <span class="text-zinc-300 dark:text-zinc-700 select-none" aria-hidden="true">|</span>
+
+          <!-- ACLEDA Direct KHQR Link -->
+          <a
+            href="https://acledabank.com.kh/acleda?payment_data=p4jTlH3X&key=khqr"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">
+            <img
+              src="/acleda-logo.jpg"
+              alt="ACLEDA"
+              class="w-6 h-6 aspect-square rounded-md object-cover shadow-sm shrink-0"
+            />
+            <span class="font-medium text-zinc-700 dark:text-zinc-200 group-hover:underline">Open</span>
+          </a>
+        </div>
       </div>
 
       <!-- Link Columns -->
