@@ -1,0 +1,9 @@
+.freelance-card-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 6v4M6 8h4' stroke='%2318181b' stroke-opacity='0.14' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+}
+
+:host-context(.dark) .freelance-card-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 6v4M6 8h4' stroke='%23ffffff' stroke-opacity='0.12' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+}
